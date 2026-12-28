@@ -11,7 +11,7 @@ Free · No ads · No account · Windows 11 (64-bit) · English and Portuguese
 ![The StentorSound library, with sounds organized by category and hotkeys](images/library.png)
 
 ## What you can use it for
-| | |
+| Where | What for |
 |---|---|
 | **Live streams** | Alerts, effects and reactions on a key, mixed with your voice before the sound reaches your streaming program. |
 | **Radio and web radio** | Jingles, stingers, beds and applause ready to fire during the show. |
@@ -21,7 +21,7 @@ Free · No ads · No account · Windows 11 (64-bit) · English and Portuguese
 | **Online tabletop RPG** | Ambience, music and effects for the scene, without a bot in the call. |
 | **Games** | Sounds in voice chat, with the push to talk key pressed for you. |
 
-If a program listens to your microphone, StentorSound can play sounds in it.
+It works with most programs that use your microphone. See the [exceptions](#questions).
 
 ## Why StentorSound
 - **No virtual cable.** Sounds go straight into your real microphone. No extra audio device to install or select.
