@@ -1,21 +1,3 @@
-# Licença de uso do StentorSound
-
-© 2026 SDF. Todos os direitos reservados.
-
-**Você pode** baixar o StentorSound desta página e usá-lo de graça.
-
-**Sem autorização por escrito do autor, você não pode:**
-- copiar, clonar ou modificar o programa, nem criar outro a partir dele;
-- descompilar ou desmontar o programa, salvo quando a lei permitir;
-- vender, alugar, republicar ou redistribuir o programa, inteiro ou em partes;
-- usar o nome ou o ícone do StentorSound em outro produto.
-
-O código-fonte não é aberto, e publicar o programa aqui não dá direito sobre ele. Os componentes de terceiros seguem as próprias licenças, no arquivo `LICENCAS-DE-TERCEIROS.txt` do pacote.
-
-O programa é oferecido como está, sem garantia, dentro do que a lei permitir. Os sons que você adiciona são de sua responsabilidade.
-
----
-
 # StentorSound terms of use
 
 © 2026 SDF. All rights reserved.
