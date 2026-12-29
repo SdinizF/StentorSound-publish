@@ -60,6 +60,8 @@ Works with MP3, WAV, OGG, Opus, FLAC, AAC, M4A, WMA and other common formats. Dr
 **Which programs does it work with?**
 StentorSound adds the sounds to your microphone inside Windows, so programs that use the microphone the usual way receive them: Discord, meeting apps, streaming and recording programs, browsers and games. Programs that open the microphone in **exclusive mode** or through **ASIO**, as some professional audio software does, bypass that step and may not receive the sounds. The built-in test shows in seconds whether your microphone is sending.
 
+Some headsets have a **separate mode for calls**. On them, version 1.0.0 may not send sounds to calling apps and browser calls, even when the built-in test passes. We found this in our own tests and are working on a fix.
+
 **Where was it tested?**
 On Windows 11, with regular windows and with **Dota 2 in borderless window**. Other programs and games may work but have not been tested one by one. If you try one, [tell us how it went](https://github.com/SdinizF/StentorSound-publish/issues).
 
