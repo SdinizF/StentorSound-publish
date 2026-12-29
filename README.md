@@ -78,9 +78,6 @@ The game is probably in **exclusive fullscreen**, where it takes over the screen
 **Does it work with anti-cheat?**
 Games with anti-cheat may ignore the push to talk key that Smart Play presses. Test it in a private match first, and follow the rules of the game.
 
-**Is it an alternative to Soundpad, Voicemod or a virtual cable?**
-If you want to play sounds through your microphone, yes, and it is free. It is not a voice changer and it does not record sounds from your PC. StentorSound is an independent project, not affiliated with any of them.
-
 **Why does Windows show a warning when I open it?**
 StentorSound is not digitally signed, so Windows may say that it does not recognize the publisher. Download it only from this page. The SHA-256 of each file is shown next to it in the release, so you can check your copy.
 
