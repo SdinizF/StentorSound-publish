@@ -63,13 +63,15 @@ StentorSound adds the sounds to your microphone inside Windows, so programs that
 **Still on version 1.0.0?** With some microphones, its sounds did not reach Chrome or programs that open the microphone in call mode, even when the built-in test passed. Version 1.0.1 fixes this. After updating the program, open **Settings → Microphone** and click **Update** if the button is there.
 
 **Where was it tested?**
-On Windows 11, with regular windows and with **Dota 2 in borderless window**. With a JBL Quantum910 headset, we also checked that the sounds arrive in **Chrome**, including a simulated browser call, and in the ways recording and calling programs usually open the microphone. Other programs and games may work but have not been tested one by one. If you try one, [tell us how it went](https://github.com/SdinizF/StentorSound-publish/issues).
+On Windows 11, with regular windows and with **Dota 2 in borderless window**. With a JBL Quantum910 headset, we also checked that the sounds arrive in **Chrome** (including a simulated browser call), in **OBS** recordings and in **Discord** (using its Mic Test, not a real call). Other programs and games may work but have not been tested one by one. If you try one, [tell us how it went](https://github.com/SdinizF/StentorSound-publish/issues).
 
 **Is it good enough for radio and podcasts?**
 Sounds are sent in 48 kHz and in mono, like a voice microphone. That suits jingles, effects and background music under your voice. For music in stereo, play it from your mixing or automation software.
 
 **A sound comes out cut or muffled. Why?**
 Many calling apps treat sounds as noise. Try turning off noise suppression in that app.
+
+In **Discord**, open **User Settings → Voice & Video** and change **Noise Suppression** from Krisp to **None**. In our test, Krisp let recorded speech through but removed musical notes. To keep your voice clean, use the noise removal in StentorSound: it only treats your voice, not your sounds.
 
 **Do I need the overlay to use it?**
 No. Hotkeys and the main window play your sounds without it. The overlay is what lets you see and pick sounds on top of other programs.
