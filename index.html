@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StentorSound: free soundboard for Windows 11, no virtual cable</title>
+<meta name="description" content="Play jingles, effects and music through your own microphone, together with your voice. Free soundboard for Windows 11 for streams, radio, podcasts, calls, classes and games. No virtual cable.">
+<link rel="canonical" href="https://sdinizf.github.io/StentorSound-publish/">
+<meta name="theme-color" content="#101217">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="images/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="StentorSound: play any sound through your own microphone">
+<meta property="og:description" content="Free soundboard for Windows 11. Your voice and your sounds, together, with no virtual cable.">
+<meta property="og:url" content="https://sdinizf.github.io/StentorSound-publish/">
+<meta property="og:image" content="https://sdinizf.github.io/StentorSound-publish/images/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"StentorSound","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 11","description":"Free soundboard that plays sounds through your own microphone, with no virtual cable.","url":"https://sdinizf.github.io/StentorSound-publish/","downloadUrl":"https://github.com/SdinizF/StentorSound-publish/releases/latest","inLanguage":["en","pt-BR"],"author":{"@type":"Person","name":"SDF"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+:root {
+  --bg: #101217; --panel: #161920; --edge: #2b2f3a; --subtle: #a1a7ba; --ink: #f1f3f7;
+  --mint: #70e4c3; --amber: #f7cb5c; --violet: #a884f0;
+  --wide: 1160px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif; }
+h1, h2, h3 { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; line-height: 1.12; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 650; letter-spacing: -.015em; }
+h3 { font-size: 1.2rem; font-weight: 650; line-height: 1.3; }
+p { margin: 0; }
+a { color: var(--mint); text-underline-offset: 3px; }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(100% - 40px, var(--wide)); margin-inline: auto; }
+.quiet { color: var(--subtle); }
+
+header { position: sticky; top: 0; z-index: 5; background: rgb(16 18 23 / .93); border-bottom: 1px solid var(--edge); }
+header .wrap { display: flex; align-items: center; gap: 28px; min-height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; color: var(--ink); font-weight: 650; font-size: 1.12rem; text-decoration: none; }
+.brand b { color: var(--mint); font-weight: inherit; }
+nav { display: flex; gap: 24px; }
+nav a { color: var(--subtle); text-decoration: none; font-size: .96rem; }
+nav a:hover { color: var(--ink); }
+
+.button { display: inline-block; background: var(--mint); color: #0d1f1a; font-weight: 650; text-decoration: none; padding: 14px 24px; border-radius: 10px; }
+.button:hover { background: #8cf0d3; }
+.button.small { padding: 8px 16px; font-size: .95rem; border-radius: 8px; }
+
+.hero { background: linear-gradient(115deg, #14161d 0%, #17262a 55%, #1a3a32 100%); border-bottom: 1px solid var(--edge); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 32px 56px; align-items: center; padding-block: 64px 36px; }
+h1 { font-size: clamp(2.3rem, 5vw, 3.7rem); font-weight: 680; letter-spacing: -.025em; }
+.hero p.lead { margin: 20px 0 28px; font-size: 1.16rem; color: #cfd5e0; max-width: 34em; }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.hero small { display: block; margin-top: 16px; font-size: .92rem; color: #b4bccb; }
+
+.board { background: #0f1218; border: 2px solid #8d7a42; border-radius: 18px; padding: 20px; }
+.board-top { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-weight: 600; }
+.board-top i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; background: var(--amber); color: #17130a; font-style: normal; font-size: .9rem; }
+.board-top button { margin-left: auto; font: inherit; font-size: .9rem; color: var(--ink); background: #20242e; border: 1px solid #4a4f5c; border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+.pads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.pad { position: relative; min-height: 98px; padding: 10px 8px 18px; border: 0; border-radius: 12px; background: var(--c); color: #fff; font: inherit; font-size: .98rem; font-weight: 600; line-height: 1.25; cursor: pointer; }
+.pad:hover { filter: brightness(1.18); }
+.pad kbd { position: absolute; top: 7px; left: 10px; font: inherit; font-size: .76rem; font-weight: 500; color: rgb(255 255 255 / .72); }
+.pad span { position: absolute; left: 10px; right: 10px; bottom: 9px; height: 5px; border-radius: 3px; background: rgb(0 0 0 / .45); overflow: hidden; visibility: hidden; }
+.pad span::after { content: ""; display: block; height: 100%; width: 100%; background: var(--amber); transform: scaleX(var(--p, 0)); transform-origin: left; }
+.pad.on { box-shadow: 0 0 0 3px var(--amber); }
+.pad.on span { visibility: visible; }
+.board > p { margin-top: 14px; text-align: center; font-size: .9rem; color: var(--subtle); }
+
+.wave { grid-column: 1 / -1; }
+.wave canvas { display: block; width: 100%; height: 92px; }
+.wave p { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 8px; font-size: .94rem; color: #c3cad6; }
+.wave p span::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 8px; border-radius: 3px; background: var(--dot); }
+
+section { padding-block: 84px; }
+section + section { border-top: 1px solid var(--edge); }
+.intro { max-width: 40em; margin-top: 14px; color: var(--subtle); font-size: 1.08rem; }
+
+.uses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; margin: 36px 0 0; }
+.uses div { padding: 20px 0; border-top: 1px solid var(--edge); }
+.uses dt { font-weight: 650; font-size: 1.1rem; }
+.uses dd { margin: 4px 0 0; color: var(--subtle); }
+
+.shot { border-radius: 14px; border: 1px solid var(--edge); }
+.library { margin-top: 40px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 56px; }
+.pair h3 { margin-top: 18px; }
+.pair p { margin-top: 6px; color: var(--subtle); }
+.note { margin-top: 28px; font-size: .92rem; color: var(--subtle); }
+
+.facts { columns: 2; column-gap: 64px; margin: 36px 0 0; padding: 0; list-style: none; }
+.facts li { break-inside: avoid; padding-bottom: 18px; color: var(--subtle); }
+.facts b { color: var(--ink); font-weight: 650; }
+
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin: 36px 0 40px; padding: 0; list-style: none; counter-reset: step; }
+.steps li { counter-increment: step; }
+.steps li::before { content: counter(step); display: block; margin-bottom: 8px; color: var(--mint); font-size: 2rem; font-weight: 650; line-height: 1; }
+.steps p { margin-top: 6px; color: var(--subtle); }
+
+.questions { max-width: 800px; margin-top: 32px; }
+details { border-top: 1px solid var(--edge); }
+details:last-of-type { border-bottom: 1px solid var(--edge); }
+summary { padding: 18px 0; font-weight: 600; font-size: 1.08rem; cursor: pointer; }
+summary::marker { color: var(--mint); }
+details p { padding: 0 0 18px 20px; color: #c3c8d5; }
+.questions + p { margin-top: 24px; }
+
+.support { background: var(--panel); }
+.support ul { margin: 20px 0 0; padding-left: 20px; }
+.support li { margin-bottom: 8px; }
+footer { border-top: 1px solid var(--edge); padding-block: 32px 48px; font-size: .92rem; color: var(--subtle); }
+footer p + p { margin-top: 8px; }
+
+@media (max-width: 960px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); padding-top: 44px; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+@media (max-width: 720px) {
+  nav { display: none; }
+  section { padding-block: 60px; }
+  .uses, .pair { grid-template-columns: minmax(0, 1fr); }
+  .facts { columns: 1; }
+  .board { padding: 14px; }
+  .pads { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .pad { min-height: 78px; }
+  .pad kbd, .keys { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="images/icon.png" width="34" height="34" alt=""><span>Stentor<b>Sound</b></span></a>
+    <nav aria-label="Page sections"><a href="#uses">Uses</a><a href="#look">Features</a><a href="#start">Get started</a><a href="#questions">Questions</a></nav>
+    <a class="button small" href="https://github.com/SdinizF/StentorSound-publish/releases/latest/download/StentorSound.zip">Download</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Play any sound through your own microphone</h1>
+        <p class="lead">StentorSound is a free soundboard for Windows 11. Whoever is listening hears your voice and your sounds together, in calls, streams, radio shows, podcasts, classes and games. No virtual cable to set up.</p>
+        <div class="get">
+          <a class="button" href="https://github.com/SdinizF/StentorSound-publish/releases/latest/download/StentorSound.zip">Download for Windows 11</a>
+          <a href="https://github.com/SdinizF/StentorSound-publish/releases/latest">What's new and file check</a>
+        </div>
+        <small>Free, with no ads and no account. In English and Portuguese.</small>
+      </div>
+
+      <div class="board" role="group" aria-label="Soundboard you can try">
+        <div class="board-top"><i>1</i> Try it here <button type="button" id="stop">Stop all</button></div>
+        <div class="pads" id="pads"></div>
+        <p>Click to play, click again to stop.<span class="keys"> Or press 1 to 8.</span></p>
+      </div>
+
+      <div class="wave">
+        <canvas id="wave" role="img" aria-label="Drawing of a microphone signal, with the voice and the sounds mixed together"></canvas>
+        <p><span style="--dot:#70e4c3">Your voice</span><span style="--dot:#f7cb5c">Your sounds</span> This is what your listeners get: one microphone, both together.</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="uses">
+    <div class="wrap">
+      <h2>Made for people who talk to an audience</h2>
+      <p class="intro">Two people on a call or a whole show: if your microphone is on, your sounds can be there too.</p>
+      <dl class="uses">
+        <div><dt>Live streams</dt><dd>Alerts, effects and reactions on a key, already mixed with your voice.</dd></div>
+        <div><dt>Radio and web radio</dt><dd>Jingles, stingers, beds and applause ready to fire during the show.</dd></div>
+        <div><dt>Podcasts and recordings</dt><dd>Intros and effects recorded live, with less editing later.</dd></div>
+        <div><dt>Calls and meetings</dt><dd>A round of applause, or an audio clip that everyone needs to hear.</dd></div>
+        <div><dt>Classes and training</dt><dd>Listening exercises, pronunciation examples and sounds for quizzes.</dd></div>
+        <div><dt>Games and online RPG</dt><dd>Sounds in voice chat, and music and ambience for the scene, without a bot.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="look">
+    <div class="wrap">
+      <h2>Your sounds, organized and one key away</h2>
+      <p class="intro">Keep them in a library with categories, covers, favorites and search. Give a hotkey to the ones you use most.</p>
+      <img class="shot library" src="images/library.png" width="2300" height="1520" loading="lazy" alt="StentorSound library with sounds in categories, their hotkeys, and the Smart Play, Listen and Play buttons">
+      <div class="pair">
+        <div>
+          <img class="shot" src="images/soundboard.png" width="1520" height="960" loading="lazy" alt="Soundboard with eight sounds, two of them playing">
+          <h3>Soundboard</h3>
+          <p>Hold a key and it opens over what you are doing. Click the sounds you want and release the key to go back.</p>
+        </div>
+        <div>
+          <img class="shot" src="images/chat-wheel.png" width="1520" height="960" loading="lazy" alt="Chat Wheel with six sounds, one of them selected">
+          <h3>Chat Wheel</h3>
+          <p>Hold a key, point at a sound and release. It plays without a single click.</p>
+        </div>
+      </div>
+      <p class="note">Demo screens with sample sounds. StentorSound does not come with sounds: you add your own.</p>
+      <ul class="facts">
+        <li><b>Several sounds at once.</b> Keep music underneath and fire effects on top, up to 6 together.</li>
+        <li><b>Hear it first.</b> Listen plays a sound only on your headphones before you send it.</li>
+        <li><b>Even volume.</b> Loud and quiet files are leveled automatically, and you can adjust or trim each one.</li>
+        <li><b>Smart Play.</b> Holds the push to talk key while the sound plays, and can mute your voice until it ends.</li>
+        <li><b>Cleaner voice.</b> Built-in noise removal and voice boost for your microphone.</li>
+        <li><b>Emergency key.</b> Stops every sound and turns sending off at once.</li>
+        <li><b>One set for each occasion.</b> 5 Soundboards, 9 Chat Wheels and separate libraries.</li>
+        <li><b>Common formats.</b> MP3, WAV, OGG, Opus, FLAC, AAC, M4A, WMA and others.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="wrap">
+      <h2>Ready in three steps</h2>
+      <ol class="steps">
+        <li><h3>Download and extract</h3><p>Put the StentorSound folder anywhere you like. There is no installer.</p></li>
+        <li><h3>Open StentorSound.exe</h3><p>A short guide sets up your microphone, adds your sounds and runs a test. Windows asks for permission once, to add the audio engine to your microphone.</p></li>
+        <li><h3>Play</h3><p>Use the buttons, a hotkey, a Soundboard or a Chat Wheel. In your other programs, keep using the same microphone.</p></li>
+      </ol>
+      <a class="button" href="https://github.com/SdinizF/StentorSound-publish/releases/latest/download/StentorSound.zip">Download for Windows 11</a>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <div class="questions">
+        <details><summary>Which programs does it work with?</summary><p>Most programs that use your microphone. We checked that the sounds arrive in Chrome, in OBS recordings and in Discord's Mic Test, with a JBL Quantum910 headset. Programs that open the microphone in exclusive mode or through ASIO, as some professional audio software does, may not receive them.</p></details>
+        <details><summary>My sounds get cut on Discord. What do I do?</summary><p>Discord's Krisp filter removes what does not sound like speech. Open User Settings → Voice &amp; Video and change Noise Suppression from Krisp to None. To keep your voice clean, use the noise removal in StentorSound: it only treats your voice, not your sounds.</p></details>
+        <details><summary>Why does Windows show a warning when I open it?</summary><p>StentorSound is not digitally signed, so Windows may say that it does not recognize the publisher. Download it only from here or from our GitHub page. The SHA-256 of each file is shown next to it in the release, so you can check your copy.</p></details>
+        <details><summary>Does it send my sounds or data anywhere?</summary><p>No. The program only checks GitHub for new versions, and you can turn that off.</p></details>
+        <details><summary>Is it good enough for radio and podcasts?</summary><p>Sounds are sent in 48 kHz and in mono, like a voice microphone. That suits jingles, effects and background music under your voice. For music in stereo, play it from your mixing or automation software.</p></details>
+        <details><summary>It does not show up over my game. Why?</summary><p>The game is probably in exclusive fullscreen, where Windows does not draw other windows on top. Choose borderless window in the game's video settings. Hotkeys do not need anything on the screen.</p></details>
+        <details><summary>How do I uninstall it?</summary><p>Open Desinstalar.exe in the program folder. It removes the audio engine from Windows and asks whether to keep or delete your sounds.</p></details>
+      </div>
+      <p><a href="https://github.com/SdinizF/StentorSound-publish#questions">See all questions on GitHub</a></p>
+    </div>
+  </section>
+
+  <section class="support">
+    <div class="wrap">
+      <h2>Made by one independent developer</h2>
+      <p class="intro">StentorSound is created by SDF and is free for everyone. If it is useful to you, you can help it grow:</p>
+      <ul>
+        <li><a href="https://github.com/SdinizF/StentorSound-publish">Give it a star on GitHub</a>, so more people find it.</li>
+        <li>Share this page with someone who streams, records, teaches or plays.</li>
+        <li><a href="https://github.com/SdinizF/StentorSound-publish/issues/new/choose">Report a problem or suggest an idea</a>.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 SDF. All rights reserved. Free to use, not open source. <a href="https://github.com/SdinizF/StentorSound-publish/blob/main/LICENSE.md">Terms of use</a></p>
+    <p>Use only sounds you have the right to use, especially in streams and broadcasts. The sounds on this page are generated by your browser.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  let ctx, out, meter, hiss;
+  const start = () => {
+    if (ctx) return ctx.resume();
+    ctx = new AudioContext();
+    out = ctx.createDynamicsCompressor(); meter = ctx.createAnalyser(); meter.fftSize = 1024;
+    const volume = ctx.createGain(); volume.gain.value = .5;
+    out.connect(volume).connect(meter); meter.connect(ctx.destination);
+    hiss = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    hiss.getChannelData(0).forEach((_, i, d) => d[i] = Math.random() * 2 - 1);
+  };
+  // Everything is synthesized here: no audio files, nothing to license.
+  const env = (to, t, len, peak) => {
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(peak, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+    g.connect(to); return g;
+  };
+  const tone = (to, t, hz, len, peak = .4, type = 'sine', end = hz) => {
+    const o = ctx.createOscillator(); o.type = type;
+    o.frequency.setValueAtTime(hz, t); if (end !== hz) o.frequency.exponentialRampToValueAtTime(end, t + len);
+    o.connect(env(to, t, len, peak)); o.start(t); o.stop(t + len);
+  };
+  const noise = (to, t, len, hz, peak = .4, type = 'bandpass', q = .8) => {
+    const n = ctx.createBufferSource(), f = ctx.createBiquadFilter(); n.buffer = hiss; n.loop = true;
+    f.type = type; f.frequency.value = hz; f.Q.value = q;
+    n.connect(f).connect(env(to, t, len, peak)); n.start(t, Math.random() * .9); n.stop(t + len);
+  };
+  const drum = (to, t, hz, peak) => { tone(to, t, hz, .16, peak, 'sine', hz * .55); noise(to, t, .09, 1900, peak * .7); };
+  const pads = [
+    ['Applause', '#345454', 3, (g, t) => { for (let i = 0; i < 260; i++) { const at = Math.random(); noise(g, t + at * 2.7, .05, 900 + Math.random() * 1500, .34 * Math.sin(Math.PI * (.12 + at * .86))); } }],
+    ['Show jingle', '#464163', 2.3, (g, t) => { [523, 659, 784, 1047, 784, 1047].forEach((hz, i) => tone(g, t + i * .13, hz, .4, .3, 'triangle')); [523, 659, 784, 1319].forEach(hz => tone(g, t + .82, hz, 1.4, .2, 'triangle')); }],
+    ['Drum roll', '#344863', 2.6, (g, t) => { for (let i = 0; i < 44; i++) drum(g, t + i * .036, 190, .1 + i * .006); drum(g, t + 1.66, 120, .7); noise(g, t + 1.66, .9, 5200, .4, 'highpass'); }],
+    ['Rimshot', '#564443', 1.5, (g, t) => { drum(g, t, 230, .5); drum(g, t + .17, 165, .5); drum(g, t + .46, 210, .5); noise(g, t + .46, .95, 6000, .35, 'highpass'); }],
+    ['Quiz bell', '#345454', 1.7, (g, t) => [0, .22].forEach(d => { tone(g, t + d, 1319, 1.3, .35); tone(g, t + d, 2637, .8, .15); tone(g, t + d, 3951, .4, .06); })],
+    ['Wrong answer', '#344863', 1.1, (g, t) => [0, .32].forEach(d => { tone(g, t + d, 147, d ? .7 : .24, .22, 'square'); tone(g, t + d, 156, d ? .7 : .24, .22, 'sawtooth'); })],
+    ['Suspense', '#564443', 2.9, (g, t) => { [0, .5, 1, 1.36, 1.66, 1.9, 2.08].forEach((d, i) => { const hz = i % 2 ? 87 : 82; tone(g, t + d, hz, .42, .32, 'sawtooth'); tone(g, t + d, hz * 2, .42, .16, 'triangle'); }); }],
+    ['Air horn', '#464163', 1.7, (g, t) => [[0, .16], [.22, .16], [.44, 1.1]].forEach(([d, len]) => [466, 470, 587].forEach(hz => tone(g, t + d, hz, len + .1, .16, 'sawtooth', hz * .97)))]
+  ].map(([name, color, length, play], i) => {
+    const button = Object.assign(document.createElement('button'), { type: 'button', className: 'pad' });
+    button.style.setProperty('--c', color);
+    button.append(Object.assign(document.createElement('kbd'), { textContent: i + 1 }), name, document.createElement('span'));
+    document.getElementById('pads').append(button);
+    const pad = { button, length, bus: null, began: 0 };
+    pad.stop = () => {
+      if (!pad.bus) return;
+      const bus = pad.bus; pad.bus = null; button.classList.remove('on'); button.removeAttribute('aria-pressed');
+      bus.gain.setTargetAtTime(0, ctx.currentTime, .015); setTimeout(() => bus.disconnect(), 120);
+    };
+    pad.toggle = () => {
+      if (pad.bus) return pad.stop();
+      start(); pad.bus = ctx.createGain(); pad.bus.connect(out); pad.began = ctx.currentTime + .03;
+      play(pad.bus, pad.began); button.classList.add('on'); button.setAttribute('aria-pressed', 'true'); run();
+    };
+    button.onclick = pad.toggle;
+    return pad;
+  });
+  document.getElementById('stop').onclick = () => pads.forEach(p => p.stop());
+  addEventListener('keydown', e => {
+    if (e.repeat || e.ctrlKey || e.altKey || e.metaKey || !/^[1-8]$/.test(e.key)) return;
+    pads[e.key - 1].toggle();
+  });
+
+  // The drawing: an invented voice (mint) with the real level of the pads (amber) around it.
+  const canvas = document.getElementById('wave'), pen = canvas.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  const step = 7, levels = [], samples = new Float32Array(1024); let tick = 0, last = 0, visible = true, running = false;
+  const voice = n => { const phrase = Math.sin(n / 23) + Math.sin(n / 9.7) * .7; return phrase < -.8 ? .03 : .1 + .5 * Math.abs(Math.sin(n * .61) * Math.sin(n * .233 + 1)); };
+  const sound = () => { if (!meter) return 0; meter.getFloatTimeDomainData(samples); return Math.min(1, Math.sqrt(samples.reduce((s, v) => s + v * v, 0) / samples.length) * 3.4); };
+  const add = level => { levels.push([voice(tick++), level]); const most = Math.ceil(canvas.clientWidth / step) + 1; if (levels.length > most) levels.splice(0, levels.length - most); };
+  const draw = () => {
+    const w = canvas.clientWidth, h = canvas.clientHeight, dpr = devicePixelRatio || 1;
+    if (canvas.width !== Math.round(w * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+    pen.setTransform(dpr, 0, 0, dpr, 0, 0); pen.clearRect(0, 0, w, h);
+    levels.forEach(([v, s], i) => {
+      const x = w - (levels.length - i) * step, a = v * h * .3, b = s * h * .32, mid = h / 2;
+      if (b > .5) { pen.fillStyle = '#f7cb5c'; pen.fillRect(x, mid - a - b - 1, 4, b); pen.fillRect(x, mid + a + 1, 4, b); }
+      pen.fillStyle = '#70e4c3'; pen.fillRect(x, mid - a, 4, Math.max(2, a * 2));
+    });
+  };
+  const frame = now => {
+    const playing = pads.some(p => p.bus);
+    pads.forEach(p => { if (!p.bus) return; const part = (ctx.currentTime - p.began) / p.length; if (part >= 1) p.stop(); else p.button.style.setProperty('--p', Math.max(0, part)); });
+    if (now - last > 45 && (visible || playing)) { last = now; if (visible) { add(sound()); draw(); } }
+    if (playing || (visible && !still.matches)) requestAnimationFrame(frame); else running = false;
+  };
+  const run = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
+  const fill = () => { while (levels.length < Math.ceil(canvas.clientWidth / step)) add(0); draw(); };
+  fill(); addEventListener('resize', () => { levels.length = 0; fill(); });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !still.matches) run(); }).observe(canvas);
+})();
+</script>
+</body>
+</html>
