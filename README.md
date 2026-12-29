@@ -6,6 +6,8 @@
 
 ### [⬇ Download StentorSound](https://github.com/SdinizF/StentorSound-publish/releases/latest)
 
+**[Hear a demo on the website](https://sdinizf.github.io/StentorSound-publish/)**: play a small soundboard in your browser, with nothing to install.
+
 Free · No ads · No account · Windows 11 (64-bit) · English and Portuguese
 
 ![The StentorSound library, with sounds organized by category and hotkeys](images/library.png)
